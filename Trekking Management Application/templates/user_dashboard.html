@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>User Dashboard</title>
+</head>
+<body>
+<div class="d-flex vh-100">
+    <div class="bg-dark text-white" style="width:200px;">
+        <ul class="nav flex-column text-center border-top border-1 border-secondary mt-5 pt-3">
+            <li><a class="nav-link text-white" href="/user_dashboard">Dashboard</a></li>
+            <li><a class="nav-link text-white" href="/user_dashboard">Browse Treks</a></li>
+            <li><a class="nav-link text-white" href="/my_bookings">My Bookings</a></li>
+            <li><a class="nav-link text-white" href="/user_history">History</a></li>
+            <li><a class="nav-link text-white" href="#">Profile</a></li>
+            <li><a class="nav-link text-white" href="/logout">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="flex-grow-1 bg-light">
+        <div class="d-flex border-bottom border-1 border-secondary" style="height:50px;" >
+            <h4 class="ps-3 my-auto">Trekking Management Application</h4>
+        </div>
+        
+        <h2 class="mt-3 ms-3">Welcome {{ name }}</h2>
+        
+        <div class="d-flex">
+            <h4 class="ms-3 mt-2">Available Treks</h4>
+            <div class="d-flex ms-auto me-4">
+                <div class="dropdown mt-1 me-4">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                        Filter
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                        <li><a class="dropdown-item" href="#">Easy</a></li>
+                        <li><a class="dropdown-item" href="#">Moderate</a></li>
+                        <li><a class="dropdown-item" href="#">Hard</a></li>
+                    </ul>
+                </div>
+                <div class="dropdown mt-1 me-3">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
+                        Sort By
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton2">
+                        <li><a class="dropdown-item" href="#">Duration</a></li>
+                        <li><a class="dropdown-item" href="#">Location</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mx-3">
+            <table class="table align-middle bg-white border">
+                <thead>
+                    <tr class="table-secondary">
+                        <th scope="col">Trek Name</th>
+                        <th scope="col">Location</th>
+                        <th scope="col">Duration (Days)</th>
+                        <th scope="col">Slots Left</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for trek in treks %}
+                    <tr>
+                        <td><a href="/trek_details/{{ trek['id'] }}" class="fw-bold text-decoration-none text-dark">{{ trek['name'] }}</a></td>
+                        <td>{{ trek['location'] }}</td>
+                        <td>{{ trek['duration'] }} Days</td>
+                        <td>{{ trek['available_slots'] }}</td>
+                        <td>
+                            <a href="/trek_details/{{ trek['id'] }}" class="btn btn-sm btn-primary px-3">View Details</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">No treks are currently available for booking.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div>
+            <h4 class="mt-4 ms-3">My Recent Bookings</h4>
+        </div>
+        <div class="mx-3">
+            <table class="table align-middle bg-white border">
+                <thead>
+                    <tr class="table-secondary">
+                        <th scope="col">Booking ID</th>
+                        <th scope="col">Trek Name</th>
+                        <th scope="col">Booking Date</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <th scope="row">B00{{ booking['id'] }}</th>
+                        <td class="fw-bold">{{ booking['trek_name'] }}</td>
+                        <td>{{ booking['booking_date'] }}</td>
+                        <td>
+                            {% if booking['status'] == 'Booked' %}
+                                <span class="badge bg-success">Booked</span>
+                            {% elif booking['status'] == 'Cancelled' %}
+                                <span class="badge bg-danger">Cancelled</span>
+                            {% elif booking['status'] == 'Completed' %}
+                                <span class="badge bg-primary">Completed</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ booking['status'] }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">You haven't booked any treks yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

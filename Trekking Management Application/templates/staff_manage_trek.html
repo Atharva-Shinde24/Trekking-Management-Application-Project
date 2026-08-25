@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Manage Trek Details</title>
+</head>
+<body>
+<div class="d-flex vh-100">
+    
+    <div class="bg-dark text-white" style="width:200px;">
+        <ul class="nav flex-column text-center border-top border-1 border-secondary mt-5 pt-3">
+            <li><a class="nav-link text-white" href="/staff_dashboard">Dashboard</a></li>
+            <li><a class="nav-link text-white" href="/staff_dashboard">My Treks</a></li>
+            <li><a class="nav-link text-white" href="/staff_participants">Participants</a></li>
+            <li><a class="nav-link text-white" href="/logout">Logout</a></li>
+        </ul>
+    </div>
+
+
+    <div class="flex-grow-1 bg-light">
+        <div class="d-flex border-bottom border-1 border-secondary" style="height:50px;" >
+            <h4 class="ps-3 my-auto">Trekking Management Application</h4>
+        </div>
+        
+        <h4 class="mt-2 ms-3">{{ trek['name'] }}</h4>
+        
+        <div class="ps-3 pe-3 pt-1 d-flex gap-4">
+            <div class="border border-secondary rounded bg-white shadow-sm" style="width: 850px;height:190px;">
+                <h5 class="ms-2 mt-2 text-nowrap">Trek Information</h5>
+                <div class="d-flex mt-3" >
+                    <div class="ms-2 fw-bold" style="width: 175px;height:190px;">
+                        <p>Location</p>
+                        <p>Duration (Days)</p>
+                        <p>Start Date</p>
+                        <p>Difficulty</p> 
+                    </div>
+                    <div style="width: 275px;height:190px;">
+                        <div class="ms-2 text-muted">
+                            <p>{{ trek['location'] }}</p>
+                            <p>{{ trek['duration'] }}</p>
+                            <p>{{ trek['start_date'] }}</p>
+                            <p>{{ trek['difficulty'] }}</p>
+                        </div>
+                    </div>
+                    <div class="ms-2 fw-bold" style="width: 175px;height:190px;">
+                        <p>Trek ID</p> 
+                        <p>Available Slots</p>
+                        <p class="mt-1">Status</p>
+                    </div>
+                    <div style="width: 275px;height:190px;">
+                        <div class="ms-2 text-muted">
+                            <p>T00{{ trek['id'] }}</p>
+                            <p>{{ trek['available_slots'] }}</p>
+                            <p>
+                                {% if trek['status'] == 'Open' %}
+                                    <span class="badge bg-success">Open</span>
+                                {% elif trek['status'] == 'Closed' %}
+                                    <span class="badge bg-danger">Closed</span>
+                                {% elif trek['status'] == 'Completed' %}
+                                    <span class="badge bg-primary">Completed</span>
+                                {% elif trek['status'] == 'Pending' %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ trek['status'] }}</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h5 class="mt-4 ms-3">Participants ({{ participants|length }})</h5>
+        </div>
+        
+        <div class="mx-3">
+            <table class="table bg-white border">
+                <thead class="lh-1">
+                    <tr class="table-secondary">
+                        <th scope="col">User ID</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Booking Date</th>
+                    </tr>
+                </thead>
+                <tbody class="lh-1 align-middle">
+                    {% for person in participants %}
+                    <tr>
+                        <th scope="row" class="py-3">U00{{ person['id'] }}</th>
+                        <td>{{ person['name'] }}</td>
+                        <td>{{ person['email'] }}</td>
+                        <td>{{ person['booking_date'] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">No one has booked this trek yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="d-flex mt-4">
+            <form action="/update_trek_status/{{ trek['id'] }}/Closed" method="POST" class="m-0 ms-5">
+                <button type="submit" class="btn btn-outline-primary fw-bold" {% if trek['status'] == 'Completed' %}disabled{% endif %}>Mark as Started</button>
+            </form>
+            
+            <form action="/update_trek_status/{{ trek['id'] }}/Completed" method="POST" class="m-0 ms-auto me-5">
+                <button type="submit" class="btn btn-success fw-bold" {% if trek['status'] == 'Completed' %}disabled{% endif %}>Mark as Completed</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

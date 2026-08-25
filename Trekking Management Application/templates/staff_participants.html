@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Staff Participants
+    </title>
+</head>
+<body>
+<div class="d-flex vh-100">
+    
+    <div class="bg-dark text-white" style="width:200px;">
+        <ul class="nav flex-column text-center border-top border-1 border-secondary mt-5 pt-3">
+            <li><a class="nav-link text-white" href="/staff_dashboard">Dashboard</a></li>
+            <li><a class="nav-link text-white" href="/staff_dashboard">My Treks</a></li>
+            <li><a class="nav-link text-white" href="/staff_participants">Participants</a></li>
+            <li><a class="nav-link text-white" href="/logout">Logout</a></li>
+        </ul>
+    </div>
+
+
+    <div class="flex-grow-1 bg-light">
+        <div class="d-flex border-bottom border-1 border-secondary" style="height:50px;" >
+            <h4 class="ps-3 my-auto">Trekking Management Application</h4>
+        </div>
+        <div class="ms-3 me-3">    
+            <h3>All Trek Participants</h3>
+            <table class="table bg-white border mt-3">
+                <thead>
+                    <tr class="table-secondary">
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Trek Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in participants %}
+                    <tr>
+                        <td>{{ p['name'] }}</td>
+                        <td>{{ p['email'] }}</td>
+                        <td>{{ p['trek_name'] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center">No participants found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
